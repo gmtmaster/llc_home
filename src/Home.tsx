@@ -1,0 +1,534 @@
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  FlaskConical,
+  Gauge,
+  Layers3,
+  LayoutTemplate,
+  PanelsTopLeft,
+} from "lucide-react";
+import GradientASCII from "./rb/GradientASCII/GradientASCII";
+import PillNav from "./rb/PillNav/PillNav";
+import SpotlightCard from "./rb/SpotlightCard/SpotlightCard";
+import ShinyText from "./rb/ShinyText/ShinyText";
+import ContactForm from "./ContactForm";
+import useReveal from "./useReveal";
+import "./site.css";
+
+const NAV = [
+  { label: "Products", href: "#products" },
+  { label: "Maestral Works", href: "#works" },
+  { label: "Services", href: "#services" },
+  { label: "Company", href: "#company" },
+  { label: "Contact", href: "#contact" },
+];
+
+const capabilities = [
+  {
+    icon: Code2,
+    title: "Products with a purpose",
+    text: "Web platforms and useful tools, built around what people actually need to get done.",
+  },
+  {
+    icon: Layers3,
+    title: "Systems that connect",
+    text: "Backends, APIs, and connected devices that turn separate pieces into a working whole.",
+  },
+  {
+    icon: PanelsTopLeft,
+    title: "Interfaces with care",
+    text: "Clear websites and thoughtful interfaces, with attention to the small details along the way.",
+  },
+  {
+    icon: FlaskConical,
+    title: "Product exploration",
+    text: "New product concepts, developed through working prototypes, practical testing, and focused iteration.",
+  },
+];
+
+const services = [
+  {
+    icon: LayoutTemplate,
+    title: "High-conversion landing pages",
+    text: "Custom pages that explain your offer, build trust, and make it easy to request a quote or book an appointment.",
+  },
+  {
+    icon: PanelsTopLeft,
+    title: "Business & brand websites",
+    text: "Fast, responsive websites that present your business and give customers a clear path to what they need.",
+  },
+  {
+    icon: Gauge,
+    title: "Technical SEO & performance",
+    text: "Search-friendly site structure, metadata, structured data, and sitemaps, with attention to indexing and load times.",
+  },
+];
+
+const clients = [
+  {
+    name: "FM Euro Cars",
+    kind: "Mercedes-Benz specialist",
+    text: "A landing page for an independent Fort Myers auto shop, with Mercedes-Benz diagnostics and repairs, a workshop gallery, and a clear route to request service.",
+    url: "https://www.fmeurocars.com/",
+    host: "fmeurocars.com",
+    image: "/websites/fm-euro-cars.webp",
+    alt: "FM Euro Cars homepage with a red Mercedes-Benz sports car and a Request Service button",
+  },
+  {
+    name: "Bognart",
+    kind: "Interior design",
+    text: "A portfolio for Bognár Csenge’s interior design studio, with room-by-room project photography, design services, and a route to request a quote.",
+    url: "https://bognart.com/",
+    host: "bognart.com",
+    image: "/websites/bognart.webp",
+    alt: "Bognart’s website portfolio featuring residential interiors in warm, natural tones",
+  },
+];
+
+function Tags({ items }: { items: string[] }) {
+  return (
+    <ul className="tags" aria-label="Tags">
+      {items.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  );
+}
+
+function SectionHead({
+  id,
+  kicker,
+  title,
+  text,
+}: {
+  id: string;
+  kicker: string;
+  title: React.ReactNode;
+  text?: string;
+}) {
+  return (
+    <div className="section-head" data-reveal>
+      <div>
+        <p className="kicker">{kicker}</p>
+        <h2 id={id}>{title}</h2>
+      </div>
+      {text && <p className="section-text">{text}</p>}
+    </div>
+  );
+}
+
+export default function Home() {
+  useReveal();
+  const [active, setActive] = useState<string>("");
+
+  // Keep the pill nav's active item in step with the section in view.
+  useEffect(() => {
+    const ids = NAV.map((n) => n.href.slice(1));
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (hit) setActive("#" + hit.target.id);
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5] },
+    );
+    els.forEach((el) => io.observe(el));
+    const onTop = () => {
+      if (window.scrollY < window.innerHeight * 0.5) setActive("");
+    };
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, []);
+
+  return (
+    <div className="site">
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="nav-wrap">
+        <PillNav
+          logo={
+            <span className="nav-logo" aria-hidden="true">
+              m<i>.</i>
+            </span>
+          }
+          logoAlt="Maestral Technologies home"
+          logoHref="#top"
+          items={NAV}
+          activeHref={active}
+          theme="dark"
+          layout="split"
+          surface="glass"
+          itemStyle="pill"
+          hoverEffect="fill"
+          indicator="dot"
+          highlightColor="#f2c230"
+          highlightTextColor="#0b1222"
+          ariaLabel="Main navigation"
+        />
+      </header>
+
+      <main id="main">
+        {/* ---------------- Hero ---------------- */}
+        <section className="hero" id="top" aria-labelledby="hero-title">
+          <div className="hero-bg" aria-hidden="true">
+            <GradientASCII
+              fontFamily={`"Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`}
+              colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
+              shape="horizon"
+              characters=" =+xX0S8#@"
+              cellSize={18}
+              density={0.8}
+              glyphOpacity={0.85}
+              glow={0.2}
+              flicker={0.2}
+              softness={0.5}
+              flow={0.5}
+              speed={1}
+              gradientOpacity={0.9}
+              grain={0.08}
+              mouseInteraction
+              scrambleRadius={0.1}
+              clickEffect="wave"
+              intro
+            />
+          </div>
+          <div className="hero-fade" aria-hidden="true" />
+          <div className="hero-inner">
+            <div className="badge">
+              <span className="badge-dot" aria-hidden="true" />
+              <ShinyText text="Maestral Technologies · Software & systems" color="#aab6c8" shineColor="#ffffff" speed={3} />
+            </div>
+            <h1 id="hero-title">
+              Digital products.
+              <br />
+              Built with purpose<span className="y">.</span>
+            </h1>
+            <p className="hero-text">
+              We develop our own digital products and connected systems, and build fast, responsive websites for
+              businesses and brands.
+            </p>
+            <div className="hero-ctas">
+              <a className="btn btn-primary" href="#products">
+                Explore our products <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a className="btn btn-yellow" href="#contact">
+                Discuss your website <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="hero-strip">
+            <span>Built by Maestral</span>
+            <a href="#product-loverisse">Loverisse</a>
+            <a href="#product-uplinked">Uplinked</a>
+            <a href="#product-brewos">BrewOS</a>
+            <a href="#product-wearable">Wearable Platform</a>
+          </div>
+        </section>
+
+        {/* ---------------- Products ---------------- */}
+        <section className="section" id="products" aria-labelledby="products-title">
+          <div className="container">
+            <SectionHead
+              id="products-title"
+              kicker="Products"
+              title={
+                <>
+                  Products by Maestral<span className="y">.</span>
+                </>
+              }
+              text="A portfolio of digital products and connected systems, designed, developed and operated by Maestral Technologies."
+            />
+
+            <div className="product-grid">
+              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-loverisse">
+                <div className="pcard-copy">
+                  <div className="pcard-top">
+                    <span className="pill">Wedding platform</span>
+                    <span className="status">In development</span>
+                  </div>
+                  <h3>Loverisse</h3>
+                  <p>
+                    Create a digital wedding invitation and matching website, share event details, and manage your guest
+                    list and RSVPs in one place.
+                  </p>
+                  <ul className="checks">
+                    <li>Digital invitations & wedding websites</li>
+                    <li>Guest lists & RSVP workflows</li>
+                    <li>Event information in one place</li>
+                  </ul>
+                </div>
+                <div className="pcard-media">
+                  <img
+                    src="/projects/loverisse/campaign.webp"
+                    alt="Loverisse planning overview with RSVP totals and a wedding countdown, over a couple walking through a sunlit estate courtyard"
+                    width={2304}
+                    height={1152}
+                    loading="lazy"
+                  />
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-uplinked">
+                <div className="pcard-media">
+                  <img
+                    src="/projects/uplinked/campaign.webp"
+                    alt="Three Uplinked creator profiles on phones, with links, social icons and a pinned post"
+                    width={1600}
+                    height={1000}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="pcard-copy">
+                  <span className="pill">Creator tools</span>
+                  <h3>Uplinked</h3>
+                  <p>
+                    A home for a creator’s links, content, and audience, with a product direction spanning publishing,
+                    memberships, and profile analytics.
+                  </p>
+                  <Tags items={["Publishing", "Memberships", "Analytics"]} />
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-brewos">
+                <div className="pcard-media">
+                  <img
+                    src="/projects/brewos/campaign.webp"
+                    alt="BrewOS live fermentation chart of gravity, temperature and ABV, beside a stainless steel fermenter tap and a hand holding hop pellets"
+                    width={1600}
+                    height={1000}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="pcard-copy">
+                  <span className="pill">Brewery management</span>
+                  <h3>BrewOS</h3>
+                  <p>
+                    Brewery management software bringing production workflows, batch tracking, and live fermentation
+                    monitoring into one operational workspace. RAPT Pill integration connects fermentation telemetry
+                    with the batch it belongs to.
+                  </p>
+                  <Tags items={["Batch tracking", "Live fermentation", "RAPT Pill"]} />
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(242, 194, 48, 0.16)" data-reveal id="product-wearable">
+                <div className="pcard-copy">
+                  <div className="pcard-top">
+                    <span className="pill">Hardware + iOS</span>
+                  </div>
+                  <h3>Wearable Platform</h3>
+                  <p>
+                    A wearable and companion iOS app that bring sleep, recovery, and strain into a daily overview so
+                    you can see how training and rest shape your trends.
+                  </p>
+                  <Tags items={["Sleep", "Recovery", "Strain"]} />
+                </div>
+                <div className="pcard-media wear-media">
+                  <img
+                    src="/projects/wearable/industrial-sunset.webp"
+                    alt="Woven wearable band beside the iOS app’s sleep, recovery, and strain scores"
+                    width={1440}
+                    height={720}
+                    loading="lazy"
+                  />
+                </div>
+              </SpotlightCard>
+            </div>
+            <p className="fineprint">Loverisse and wearable previews show sample data.</p>
+          </div>
+        </section>
+
+        {/* ---------------- Capabilities ---------------- */}
+        <section className="section section-tint" id="company" aria-labelledby="cap-title">
+          <div className="container">
+            <SectionHead
+              id="cap-title"
+              kicker="Capabilities"
+              title={
+                <>
+                  From “what if” to “here it is<span className="y">.</span>”
+                </>
+              }
+              text="Design, development, and the work that connects them."
+            />
+            <div className="cap-grid">
+              {capabilities.map(({ icon: Icon, title, text }) => (
+                <SpotlightCard key={title} className="ccard" spotlightColor="rgba(165, 216, 255, 0.18)" data-reveal>
+                  <span className="icon">
+                    <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </SpotlightCard>
+              ))}
+            </div>
+
+            <div className="philosophy" data-reveal>
+              <figure className="philo-media">
+                <img
+                  src="/images/city-perspective.webp"
+                  alt="Glass office towers in the City of London at dusk, with the Gherkin between them"
+                  width="1024"
+                  height="683"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  <p className="kicker">How we work</p>
+                  <p className="statement">
+                    We build and run our own products first. That is the standard we bring to every client project.
+                  </p>
+                </figcaption>
+              </figure>
+              <ul className="principles">
+                <li>
+                  <h3>We operate what we ship</h3>
+                  <p>Our products stay in use after launch, so reliability and maintenance are part of every decision.</p>
+                </li>
+                <li>
+                  <h3>One team, device to interface</h3>
+                  <p>Connected hardware, backends, web platforms and iOS apps, designed and built together.</p>
+                </li>
+                <li>
+                  <h3>Built for real use</h3>
+                  <p>Clear interfaces and fast pages, with attention to the small details along the way.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------- Maestral Works ---------------- */}
+        <section className="section works" id="works" aria-labelledby="works-title">
+          <div className="works-glow" aria-hidden="true" />
+          <div className="container">
+            <SectionHead
+              id="works-title"
+              kicker="Maestral Works · Client work"
+              title={
+                <>
+                  Websites for businesses and brands<span className="y">.</span>
+                </>
+              }
+              text="The same care we put into our own products, applied to selected client websites."
+            />
+            <div className="client-grid">
+              {clients.map((c) => (
+                <article key={c.name} className="client" data-reveal>
+                  <div className="browser">
+                    <div className="browser-bar">
+                      <span className="lights" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className="url">{c.host}</span>
+                    </div>
+                    <img src={c.image} alt={c.alt} width={1440} height={810} loading="lazy" />
+                  </div>
+                  <div className="client-copy">
+                    <div>
+                      <p className="kicker">{c.kind}</p>
+                      <h3>{c.name}</h3>
+                      <p>{c.text}</p>
+                    </div>
+                    <a className="btn btn-glass btn-sm" href={c.url}>
+                      View website <ArrowUpRight size={16} aria-hidden="true" />
+                      <span className="sr-only"> for {c.name}</span>
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------- Services ---------------- */}
+        <section className="section" id="services" aria-labelledby="services-title">
+          <div className="container">
+            <SectionHead
+              id="services-title"
+              kicker="Services"
+              title={
+                <>
+                  What we build for clients<span className="y">.</span>
+                </>
+              }
+            />
+            <div className="svc-grid">
+              {services.map(({ icon: Icon, title, text }) => (
+                <SpotlightCard key={title} className="scard" spotlightColor="rgba(242, 194, 48, 0.14)" data-reveal>
+                  <span className="icon icon-y">
+                    <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </SpotlightCard>
+              ))}
+              <a className="scard scard-cta" href="#contact" data-reveal>
+                <span>
+                  <span className="kicker">Start a project</span>
+                  <span className="cta-title">Discuss your website</span>
+                </span>
+                <span className="cta-arrow" aria-hidden="true">
+                  <ArrowUpRight size={26} />
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------- Contact ---------------- */}
+        <section className="section" id="contact" aria-labelledby="contact-title">
+          <div className="container">
+            <div className="contact-panel" data-reveal>
+              <div className="contact-intro">
+                <p className="kicker">Contact</p>
+                <h2 id="contact-title">
+                  Have something
+                  <br />
+                  in mind<span className="y">?</span>
+                </h2>
+                <p>
+                  Tell us what you’re building, whether it’s a new website, a digital product, or a connected system.
+                </p>
+              </div>
+              <ContactForm />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-grid">
+          <div className="footer-about">
+            <a href="#top" className="footer-brand">
+              Maestral Technologies<span className="y">.</span>
+            </a>
+            <p>Digital products. Connected systems. Built by Maestral.</p>
+          </div>
+          <div className="footer-address">
+            <span className="footer-company-name">Maestral Technologies LLC</span>
+            <address>
+              30 N Gould St Ste R
+              <br />
+              Sheridan, WY 82801
+              <br />
+              United States
+            </address>
+          </div>
+          <div className="footer-details">
+            <a href="#privacy-policy" className="footer-privacy-link">
+              Privacy Policy
+            </a>
+            <p>© {new Date().getFullYear()} Maestral Technologies LLC</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
