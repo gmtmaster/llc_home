@@ -1,29 +1,23 @@
 import { useEffect, useSyncExternalStore } from "react";
-import MaestralHomepage from "./LLCHomepage";
-import PrivacyNotice from "./PrivacyNotice";
-import "./App.css";
+import Home from "./Home";
+import PrivacyPage from "./PrivacyPage";
 
-function subscribeToLocation(callback: () => void) {
+// Same hash routing as production: #privacy-* shows the legal page.
+function subscribe(callback: () => void) {
   window.addEventListener("hashchange", callback);
   return () => window.removeEventListener("hashchange", callback);
 }
-function isPrivacyLocation() {
-  return window.location.hash.startsWith("#privacy-");
-}
+const isPrivacy = () => window.location.hash.startsWith("#privacy-");
+
 export default function App() {
-  const privacy = useSyncExternalStore(
-    subscribeToLocation,
-    isPrivacyLocation,
-    () => false,
-  );
+  const privacy = useSyncExternalStore(subscribe, isPrivacy, () => false);
   useEffect(() => {
     document.title = privacy
       ? "Privacy Policy — Maestral Technologies"
       : "Maestral Technologies — Products & Systems";
-    const anchor = window.location.hash.slice(1);
-    const target = document.getElementById(anchor);
+    const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [privacy]);
-  return privacy ? <PrivacyNotice /> : <MaestralHomepage />;
+  return privacy ? <PrivacyPage /> : <Home />;
 }

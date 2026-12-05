@@ -20,4 +20,9 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Vendored React Bits components, kept identical to upstream.
+    files: ['src/rb/**/*.{ts,tsx}'],
+    rules: { 'react-hooks/refs': 'off' },
+  },
 ])
