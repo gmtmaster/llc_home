@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import ProjectShowcase from "./ProjectShowcase";
 import ContactForm from "./ContactForm";
+import WebsiteServices from "./WebsiteServices";
 
 const capabilities = [
   {
@@ -47,7 +48,8 @@ export default function MaestralHomepage() {
             <span>Maestral Technologies</span>
           </a>
           <nav aria-label="Main navigation">
-            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Products</a>
             <a href="#capabilities">Capabilities</a>
             <a href="#contact">
               Contact <ArrowUpRight size={15} aria-hidden="true" />
@@ -68,18 +70,16 @@ export default function MaestralHomepage() {
                 Built with <em>purpose.</em>
               </h1>
               <p className="hero-description">
-                Maestral Technologies builds digital products and connected
-                systems. From wedding platforms and creator tools to brewery
-                management and wearable technology — thoughtful design meets
-                practical engineering.
+                We develop our own digital products and connected systems, and
+                build fast, responsive websites for businesses and brands.
               </p>
               <div className="hero-actions">
-                <a href="#projects" className="studio-button primary">
-                  Explore the projects{" "}
-                  <ArrowDownRight size={19} aria-hidden="true" />
+                <a href="#contact-form" className="studio-button primary">
+                  Discuss your website{" "}
+                  <ArrowUpRight size={19} aria-hidden="true" />
                 </a>
-                <a href="#contact" className="text-link">
-                  Let’s talk <ArrowUpRight size={18} aria-hidden="true" />
+                <a href="#projects" className="text-link">
+                  Explore our products <ArrowDownRight size={18} aria-hidden="true" />
                 </a>
               </div>
               <p className="maker-note">
@@ -107,6 +107,7 @@ export default function MaestralHomepage() {
             </figure>
           </div>
         </section>
+        <WebsiteServices />
         <ProjectShowcase />
         <section id="capabilities" className="studio-capabilities">
           <div className="page-width section-space">
@@ -150,8 +151,8 @@ export default function MaestralHomepage() {
                 <em>in mind?</em>
               </h2>
               <p>
-                For product development, technical partnerships, or a project
-                worth exploring, get in touch with Maestral Technologies.
+                Tell us what you’re building, whether it’s a new website, a
+                digital product, or a connected system.
               </p>
             </div>
             <ContactForm />

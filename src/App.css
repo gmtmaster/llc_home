@@ -1535,3 +1535,105 @@ a {
     transform: none;
   }
 }
+
+.studio-services {
+  background: #fff;
+}
+.studio-websites {
+  background: #f7f9fc;
+  border-block: 1px solid #d8e1ea;
+}
+.maestral-site .website-heading {
+  margin-top: 12px;
+  color: #14345a;
+  line-height: 1.13;
+}
+.website-service-grid,
+.website-reference-grid {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+.website-service-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.website-reference-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.website-service-card {
+  padding: 25px;
+  border: 1px solid #d8e1ea;
+  border-radius: 14px;
+  background: #f7f9fc;
+}
+.website-service-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: #fff2c6;
+  color: #14345a;
+}
+.website-service-card h3,
+.website-reference-copy h3 {
+  color: #14345a;
+  line-height: 1.2;
+}
+.website-service-card h3 {
+  margin-top: 17px;
+  font-size: 23px;
+}
+.website-service-card p,
+.website-reference-copy > p:not(.section-kicker) {
+  margin-top: 10px;
+  color: #4b5f76;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.website-reference-card,
+.website-reference-copy {
+  display: flex;
+  flex-direction: column;
+}
+.website-reference-media {
+  padding: clamp(10px, 1.6vw, 21px);
+  background: #e6edf4;
+  border-bottom: 1px solid #d8e1ea;
+}
+.website-reference-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  box-shadow: 0 5px 18px #14345a24;
+}
+.website-reference-copy {
+  flex: 1;
+  padding: clamp(20px, 3vw, 32px);
+}
+.website-reference-copy h3 {
+  margin-top: 9px;
+  font-size: 30px;
+}
+.website-reference-copy .text-link {
+  align-self: start;
+  margin-top: auto;
+  padding-top: 18px;
+  color: #163d6b;
+}
+.website-reference-copy .text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 767px) {
+  .website-service-grid,
+  .website-reference-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .website-service-card {
+    padding: 20px;
+  }
+}
