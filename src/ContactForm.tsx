@@ -64,7 +64,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="contact-form-card">
+    <div id="contact-form" className="contact-form-card">
       <div className="contact-form-heading">
         <span>Start a conversation</span>
         <ArrowUpRight size={23} aria-hidden="true" />
