@@ -1,60 +1,3 @@
-const previewLabel = (
-  <span className="preview-label">Illustrative concept · Sample content</span>
-);
-
-function WeddingPreview() {
-  return (
-    <div
-      className="project-preview wedding-preview"
-      role="img"
-      aria-label="Illustrative wedding website and guest management interface, with sample content"
-    >
-      <div className="wedding-sheet">
-        <div className="mock-topline">
-          <span>A & J</span>
-          <span>OUR DAY &nbsp; DETAILS &nbsp; RSVP</span>
-        </div>
-        <div className="wedding-ornament">✳</div>
-        <p className="mock-eyebrow">TOGETHER WITH OUR FAMILIES</p>
-        <p className="wedding-names">
-          Anna <i>&</i> James
-        </p>
-        <p className="wedding-invite">
-          A day to remember.
-          <br />A place for every detail.
-        </p>
-        <div className="wedding-rule" />
-        <p className="mock-eyebrow">12 JUNE 2027 · THE GARDEN HOUSE</p>
-        <span className="mock-button">JOIN OUR CELEBRATION</span>
-      </div>
-      <div className="guest-panel">
-        <div className="mock-topline">
-          <b>Guest overview</b>
-          <span>DEMO</span>
-        </div>
-        <p className="guest-count">
-          86 <span>/ 120 confirmed</span>
-        </p>
-        <div className="mock-progress">
-          <span />
-        </div>
-        <div className="guest-row">
-          <span>Guest responses</span>
-          <b>View all ↗</b>
-        </div>
-        <div className="guest-row">
-          <span>Anna & Oliver</span>
-          <span className="mock-status">Attending</span>
-        </div>
-        <div className="guest-row">
-          <span>Sophie Martin</span>
-          <span className="mock-status">Attending</span>
-        </div>
-      </div>
-      {previewLabel}
-    </div>
-  );
-}
 function UplinkedPreview() {
   return (
     <a
@@ -75,56 +18,6 @@ function UplinkedPreview() {
         Uplinked · Creator profiles <span aria-hidden="true">↗</span>
       </span>
     </a>
-  );
-}
-function WearablePreview() {
-  const screens = [
-    {
-      src: "today.png",
-      title: "Daily overview",
-      alt: "Wearable tracker daily overview with sleep, recovery and strain",
-    },
-    {
-      src: "health.jpeg",
-      title: "Health insights",
-      alt: "Wearable tracker health overview and biomarkers",
-    },
-    {
-      src: "trends.png",
-      title: "Strain & recovery",
-      alt: "Wearable tracker weekly strain and recovery trends",
-    },
-  ];
-  return (
-    <div className="wearable-gallery project-preview">
-      <div className="wearable-screens">
-        {screens.map((screen) => (
-          <a
-            key={screen.src}
-            href={`/projects/wearable/${screen.src}`}
-            target="_blank"
-            rel="noreferrer"
-            className="wearable-screen"
-            aria-label={`Open ${screen.title} screenshot`}
-          >
-            <div className="phone-frame">
-              <img
-                src={`/projects/wearable/${screen.src}`}
-                alt={screen.alt}
-                loading="lazy"
-                className={screen.src === "trends.png" ? "screen-trends" : ""}
-              />
-            </div>
-            <span>
-              {screen.title} <span aria-hidden="true">↗</span>
-            </span>
-          </a>
-        ))}
-      </div>
-      <span className="preview-label">
-        Application screenshots · Select to view full image
-      </span>
-    </div>
   );
 }
 function BrewPreview() {
@@ -186,7 +79,15 @@ export default function ProjectShowcase() {
           id="project-wedding"
           className="featured-project project-card mt-10"
         >
-          <WeddingPreview />
+          <div className="loverisse-preview">
+            <img
+              src="/projects/loverisse/chateau-and-rsvp.webp"
+              alt="Loverisse Château invitation for Maya and Leo beside the RSVP demo dashboard"
+              width="1200"
+              height="960"
+              loading="lazy"
+            />
+          </div>
           <div className="featured-copy">
             <div className="project-index">
               <span>01 / A LITTLE CELEBRATION</span>
@@ -194,17 +95,14 @@ export default function ProjectShowcase() {
             </div>
             <p className="section-kicker mt-8">Wedding platform</p>
             <h3 className="mt-3 font-serif text-4xl text-[#14345a]">
-              Every detail.
-              <br />
-              One shared place.
+              Loverisse
             </h3>
             <p className="mt-5 text-[15px] leading-8 text-[#4b5f76]">
-              A wedding platform bringing the celebration website, event
-              details, and guest responses into a carefully structured
-              experience for couples and their guests.
+              Create a digital wedding invitation and matching website, share
+              event details, and manage your guest list and RSVPs in one place.
             </p>
             <ul className="feature-list">
-              <li>Personal wedding websites</li>
+              <li>Digital invitations & wedding websites</li>
               <li>Guest lists & RSVP workflows</li>
               <li>Event information in one place</li>
             </ul>
@@ -261,31 +159,36 @@ export default function ProjectShowcase() {
             </div>
           </article>
           <article id="project-wearable" className="project-card md:col-span-2">
-            <WearablePreview />
+            <img
+              className="wearable-preview"
+              src="/projects/wearable/industrial-sunset.webp"
+              alt="Woven wearable band beside the iOS app’s sleep, recovery, and strain scores in the Industrial Sunset palette"
+              width="1440"
+              height="720"
+              loading="lazy"
+            />
             <div className="p-6 sm:p-8">
               <div className="project-index">
                 <span>04 / EVERYDAY SIGNALS</span>
               </div>
               <h3 className="mt-3 font-serif text-3xl text-[#14345a]">
-                Cloud-connected wearable
+                Industrial Wearable Platform
               </h3>
               <p className="mt-4 text-[15px] leading-8 text-[#4b5f76]">
-                A wearable data platform exploring device ingestion,
-                physiological computation, and a Java / Spring Boot backend for
-                cloud-based processing.
+                A wearable and companion iOS app that bring sleep, recovery, and
+                strain into a daily overview so you can see how training and
+                rest shape your trends.
               </p>
               <div className="project-tags">
-                <span>Java / Spring Boot</span>
-                <span>Telemetry</span>
-                <span>Cloud</span>
+                <span>Sleep</span>
+                <span>Recovery</span>
+                <span>Strain</span>
               </div>
             </div>
           </article>
         </div>
         <p className="mt-5 text-xs leading-6 text-[#52657a]">
-          The wedding preview is an illustrative concept with sample data.
-          Uplinked uses a product showcase image; BrewOS and the wearable
-          tracker use application screenshots.
+          Loverisse and wearable previews show sample data.
         </p>
       </div>
     </section>

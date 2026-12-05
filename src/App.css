@@ -125,122 +125,20 @@ a {
   text-transform: uppercase;
   color: #566b7c;
 }
-.wedding-preview {
-  min-height: 510px;
-  background:
-    radial-gradient(ellipse at top left, #e4e6d9, transparent 75%), #edf0e9;
-  display: flex;
+.loverisse-preview {
+  display: grid;
   align-items: center;
-  justify-content: center;
+  min-width: 0;
+  background: #e2e8ec;
 }
-.wedding-sheet {
-  width: 83%;
-  max-width: 350px;
-  min-height: 365px;
-  padding: 22px 25px 70px;
-  text-align: center;
-  background: #fffdf6;
-  border: 1px solid #d9d7c7;
-  box-shadow: 0 15px 40px #263e3020;
-  color: #344a3c;
-  transform: rotate(-3deg);
-  transition: transform 0.4s;
-}
-.project-card:hover .wedding-sheet {
-  transform: rotate(-1deg);
-}
-.mock-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 9px;
-  letter-spacing: 0.07em;
-}
-.wedding-sheet .mock-topline {
-  font-size: 7px;
-  border-bottom: 1px solid #deded1;
-  padding-bottom: 12px;
-}
-.wedding-ornament {
-  font-size: 30px;
-  color: #9c8a52;
-  margin: 21px 0 12px;
-}
-.mock-eyebrow {
-  font-size: 7px;
-  letter-spacing: 0.17em;
-}
-.wedding-names {
-  font-family: Georgia, serif;
-  font-size: 37px;
-  line-height: 1.25;
-  margin: 14px 0;
-}
-.wedding-names i {
-  font-size: 27px;
-  color: #a18c52;
-}
-.wedding-invite {
-  font-family: Georgia, serif;
-  font-size: 15px;
-  line-height: 1.6;
-}
-.wedding-rule {
-  width: 35px;
-  height: 1px;
-  background: #a18c52;
-  margin: 18px auto;
-}
-.mock-button {
-  display: inline-block;
-  background: #344a3c;
-  color: #fffdf6;
-  font-size: 7px;
-  letter-spacing: 0.12em;
-  padding: 11px 15px;
-  margin-top: 16px;
-}
-.guest-panel {
-  position: absolute;
-  right: 20px;
-  bottom: 46px;
-  width: 245px;
-  background: #fff;
-  border: 1px solid #d4ddcf;
-  box-shadow: 0 12px 35px #1c352a18;
-  padding: 18px;
-  color: #344a3c;
-}
-.guest-count {
-  font-family: Georgia, serif;
-  font-size: 29px;
-  margin: 15px 0 10px;
-}
-.guest-count span {
-  font: 10px Arial;
-  color: #6d7b70;
-}
-.mock-progress {
-  height: 4px;
-  background: #e9eee6;
-  margin-bottom: 12px;
-}
-.mock-progress span {
+.loverisse-preview img,
+.wearable-preview {
   display: block;
-  width: 72%;
-  height: 100%;
-  background: #738665;
+  width: 100%;
+  height: auto;
 }
-.guest-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 0;
-  border-top: 1px solid #e5e9e4;
-  font-size: 9px;
-}
-.mock-status {
-  color: #4b6b4e;
+.wearable-preview {
+  border-bottom: 1px solid #c9d5e3;
 }
 @media (max-width: 900px) {
   .featured-project {
@@ -249,12 +147,6 @@ a {
   .featured-copy {
     border-left: 0;
     border-top: 1px solid #c9d5e3;
-  }
-  .wedding-preview {
-    min-height: 480px;
-  }
-  .guest-panel {
-    right: calc(50% - 210px);
   }
   .section-heading {
     align-items: start;
@@ -266,18 +158,7 @@ a {
   .featured-copy {
     padding: 25px;
   }
-  .wedding-preview {
-    padding-inline: 15px;
-    min-height: 470px;
-  }
-  .wedding-sheet {
-    width: 88%;
-  }
-  .guest-panel {
-    right: 15px;
-    width: 220px;
-  }
-  .project-preview:not(.wedding-preview) {
+  .project-preview {
     min-height: 300px;
   }
 }
@@ -290,78 +171,6 @@ a {
   *:after {
     transition: none !important;
     animation: none !important;
-  }
-}
-
-/* Product screenshots stay within the established institutional frame. */
-.wearable-gallery {
-  background: linear-gradient(135deg, #dce5ee, #edf2f6);
-  padding: 36px 28px 52px;
-}
-.wearable-screens {
-  display: flex;
-  justify-content: center;
-  align-items: start;
-  gap: clamp(14px, 4vw, 48px);
-}
-.wearable-screen {
-  display: block;
-  width: min(25%, 210px);
-  min-width: 0;
-  color: #284665;
-  text-decoration: none;
-}
-.phone-frame {
-  aspect-ratio: 0.46;
-  overflow: hidden;
-  background: #172126;
-  border: 5px solid #213449;
-  border-radius: 24px;
-  box-shadow: 0 16px 30px #14345a25;
-  transition: transform 0.25s;
-}
-.phone-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-.phone-frame img.screen-trends {
-  object-position: bottom;
-}
-.wearable-screen > span {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  margin-top: 14px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.wearable-screen:hover .phone-frame {
-  transform: translateY(-4px);
-}
-.wearable-screen:focus-visible {
-  outline: 3px solid #b22234;
-  outline-offset: 6px;
-}
-@media (max-width: 540px) {
-  .wearable-gallery {
-    padding: 25px 12px 50px;
-  }
-  .wearable-screens {
-    gap: 10px;
-  }
-  .wearable-screen {
-    width: 31%;
-  }
-  .phone-frame {
-    border-width: 3px;
-    border-radius: 14px;
-  }
-  .wearable-screen > span {
-    font-size: 9px;
-    line-height: 1.5;
   }
 }
 
