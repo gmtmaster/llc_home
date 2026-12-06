@@ -276,7 +276,7 @@ export default function Home() {
                 <div className="pcard-media">
                   <img
                     src="/projects/uplinked/campaign.webp"
-                    alt="Three Uplinked creator profiles on phones, with links, social icons and a pinned post"
+                    alt="Uplinked analytics dashboard beside three creator profiles on phones in the Pop, Afterhours and Editorial looks"
                     width={1600}
                     height={1000}
                     loading="lazy"
