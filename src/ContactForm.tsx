@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { CONTACT_ENDPOINT, deliverContact } from "./contactDelivery";
+import { offers } from "./offers";
 import type { ContactField } from "./contactDelivery";
 
 export default function ContactForm() {
@@ -12,6 +13,12 @@ export default function ContactForm() {
   const [fields, setFields] = useState<Partial<Record<ContactField, string>>>(
     {},
   );
+  const packageSelect = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    const selected = new URLSearchParams(window.location.search).get("package");
+    const offer = offers.find(({ id }) => id === selected);
+    if (offer && packageSelect.current) packageSelect.current.value = offer.name;
+  }, []);
   const inFlight = useRef(false);
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort(), []);
@@ -149,6 +156,15 @@ export default function ContactForm() {
                   </p>
                 )}
               </div>
+            </div>
+            <div className="contact-field">
+              <label htmlFor="contact-package">
+                Package <span>(optional)</span>
+              </label>
+              <select id="contact-package" name="package" ref={packageSelect} defaultValue="">
+                <option value="">Choose a package</option>
+                {offers.map(({ id, name }) => <option key={id} value={name}>{name}</option>)}
+              </select>
             </div>
             <div className="contact-field">
               <label htmlFor="contact-message">
