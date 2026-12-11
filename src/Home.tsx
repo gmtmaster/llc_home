@@ -8,9 +8,12 @@ import {
   Layers3,
   LayoutTemplate,
   PanelsTopLeft,
+  Wrench,
 } from "lucide-react";
 import GradientASCII from "./rb/GradientASCII/GradientASCII";
-import PillNav from "./rb/PillNav/PillNav";
+import SiteNav from "./SiteNav";
+import Pricing from "./Pricing";
+import { services as servicePages } from "./editorialContent";
 import SpotlightCard from "./rb/SpotlightCard/SpotlightCard";
 import ShinyText from "./rb/ShinyText/ShinyText";
 import ContactForm from "./ContactForm";
@@ -48,10 +51,10 @@ const capabilities = [
   },
 ];
 
-const services = [
+const serviceCards = [
   {
     icon: LayoutTemplate,
-    title: "High-conversion landing pages",
+    title: "Landing page design",
     text: "Custom pages that explain your offer, build trust, and make it easy to request a quote or book an appointment.",
   },
   {
@@ -64,11 +67,18 @@ const services = [
     title: "Technical SEO & performance",
     text: "Search-friendly site structure, metadata, structured data, and sitemaps, with attention to indexing and load times.",
   },
+  {
+    icon: Wrench,
+    title: "Website maintenance",
+    text: "Monthly site and form checks, minor technical updates, and small content edits after launch.",
+  },
 ];
+const services = serviceCards.map((card, index) => ({ ...card, href: servicePages[index].path }));
 
 const clients = [
   {
     name: "FM Euro Cars",
+    id: "work-fm-euro-cars",
     kind: "Mercedes-Benz specialist",
     text: "A landing page for an independent Fort Myers auto shop, with Mercedes-Benz diagnostics and repairs, a workshop gallery, and a clear route to request service.",
     url: "https://www.fmeurocars.com/",
@@ -78,6 +88,7 @@ const clients = [
   },
   {
     name: "Bognart",
+    id: "work-bognart",
     kind: "Interior design",
     text: "A portfolio for Bognár Csenge’s interior design studio, with room-by-room project photography, design services, and a route to request a quote.",
     url: "https://bognart.com/",
@@ -148,28 +159,7 @@ export default function Home() {
   return (
     <div className="site">
       <a className="skip" href="#main">Skip to content</a>
-      <header className="nav-wrap">
-        <PillNav
-          logo={
-            <span className="nav-logo" aria-hidden="true">
-              m<i>.</i>
-            </span>
-          }
-          logoAlt="Maestral Technologies home"
-          logoHref="#top"
-          items={NAV}
-          activeHref={active}
-          theme="dark"
-          layout="split"
-          surface="glass"
-          itemStyle="pill"
-          hoverEffect="fill"
-          indicator="dot"
-          highlightColor="#f2c230"
-          highlightTextColor="#0b1222"
-          ariaLabel="Main navigation"
-        />
-      </header>
+      <SiteNav items={NAV} active={active} home />
 
       <main id="main">
         {/* ---------------- Hero ---------------- */}
@@ -418,7 +408,7 @@ export default function Home() {
             />
             <div className="client-grid">
               {clients.map((c) => (
-                <article key={c.name} className="client" data-reveal>
+                <article key={c.name} id={c.id} className="client" data-reveal>
                   <div className="browser">
                     <div className="browser-bar">
                       <span className="lights" aria-hidden="true">
@@ -460,27 +450,24 @@ export default function Home() {
               }
             />
             <div className="svc-grid">
-              {services.map(({ icon: Icon, title, text }) => (
+              {services.map(({ icon: Icon, title, text, href }) => (
                 <SpotlightCard key={title} className="scard" spotlightColor="rgba(242, 194, 48, 0.14)" data-reveal>
                   <span className="icon icon-y">
                     <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
                   </span>
-                  <h3>{title}</h3>
+                  <h3><a href={href}>{title}</a></h3>
                   <p>{text}</p>
                 </SpotlightCard>
               ))}
-              <a className="scard scard-cta" href="#contact" data-reveal>
-                <span>
-                  <span className="kicker">Start a project</span>
-                  <span className="cta-title">Discuss your website</span>
-                </span>
-                <span className="cta-arrow" aria-hidden="true">
-                  <ArrowUpRight size={26} />
-                </span>
-              </a>
+            </div>
+            <div className="service-actions">
+              <a className="btn btn-yellow btn-sm" href="#pricing">View packages <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="btn btn-glass btn-sm" href="/insights">Read website insights <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
+
+        <Pricing />
 
         {/* ---------------- Contact ---------------- */}
         <section className="section" id="contact" aria-labelledby="contact-title">
@@ -522,10 +509,11 @@ export default function Home() {
             </address>
           </div>
           <div className="footer-details">
+            <a href="/insights">Insights</a>
             <a href="#privacy-policy" className="footer-privacy-link">
               Privacy Policy
             </a>
-            <p>© {new Date().getFullYear()} Maestral Technologies LLC</p>
+            <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Maestral Technologies LLC</p>
           </div>
         </div>
       </footer>

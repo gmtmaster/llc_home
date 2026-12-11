@@ -21,7 +21,11 @@ export default function useReveal() {
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
+    document.documentElement.classList.add("reveal-enabled");
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      document.documentElement.classList.remove("reveal-enabled");
+    };
   }, []);
 }
