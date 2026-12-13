@@ -240,10 +240,10 @@ export default function Home() {
           </div>
           <div className="hero-strip">
             <span>Built by Maestral</span>
-            <a href="#product-loverisse">Loverisse</a>
-            <a href="#product-uplinked">Uplinked</a>
-            <a href="#product-brewos">BrewOS</a>
+            <a href="#product-tidelink">Tidelink</a>
             <a href="#product-wearable">Wearable Platform</a>
+            <a href="#product-loverisse">Loverisse</a>
+            <a href="#product-brewos">BrewOS</a>
           </div>
         </section>
 
@@ -262,74 +262,26 @@ export default function Home() {
             />
 
             <div className="product-grid">
-              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-loverisse">
+              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(255, 106, 61, 0.18)" data-reveal id="product-tidelink">
                 <div className="pcard-copy">
                   <div className="pcard-top">
-                    <span className="pill">Wedding platform</span>
-                    <span className="status">In development</span>
+                    <span className="pill">Creator tools</span>
                   </div>
-                  <h3>Loverisse</h3>
-                  <p>
-                    Create a digital wedding invitation and matching website, share event details, and manage your guest
-                    list and RSVPs in one place.
-                  </p>
-                  <ul className="checks">
-                    <li>Digital invitations & wedding websites</li>
-                    <li>Guest lists & RSVP workflows</li>
-                    <li>Event information in one place</li>
-                  </ul>
-                </div>
-                <div className="pcard-media">
-                  <img
-                    src="/projects/loverisse/campaign.webp"
-                    alt="Loverisse planning overview with RSVP totals and a wedding countdown, over a couple walking through a sunlit estate courtyard"
-                    width={2304}
-                    height={1152}
-                    loading="lazy"
-                  />
-                </div>
-              </SpotlightCard>
-
-              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-uplinked">
-                <div className="pcard-media">
-                  <img
-                    src="/projects/uplinked/campaign.webp"
-                    alt="Uplinked analytics dashboard beside three creator profiles on phones in the Pop, Afterhours and Editorial looks"
-                    width={1600}
-                    height={1000}
-                    loading="lazy"
-                  />
-                </div>
-                <div className="pcard-copy">
-                  <span className="pill">Creator tools</span>
-                  <h3>Uplinked</h3>
+                  <h3>Tidelink</h3>
                   <p>
                     A home for a creator’s links, content, and audience, with a product direction spanning publishing,
                     memberships, and profile analytics.
                   </p>
                   <Tags items={["Publishing", "Memberships", "Analytics"]} />
                 </div>
-              </SpotlightCard>
-
-              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-brewos">
                 <div className="pcard-media">
                   <img
-                    src="/projects/brewos/campaign.webp"
-                    alt="BrewOS live fermentation chart of gravity, temperature and ABV, beside a stainless steel fermenter tap and a hand holding hop pellets"
+                    src="/projects/tidelink/campaign.webp"
+                    alt="Tidelink analytics dashboard beside three creator profiles on phones in the Pop, Afterhours and Editorial looks"
                     width={1600}
                     height={1000}
                     loading="lazy"
                   />
-                </div>
-                <div className="pcard-copy">
-                  <span className="pill">Brewery management</span>
-                  <h3>BrewOS</h3>
-                  <p>
-                    Brewery management software bringing production workflows, batch tracking, and live fermentation
-                    monitoring into one operational workspace. RAPT Pill integration connects fermentation telemetry
-                    with the batch it belongs to.
-                  </p>
-                  <Tags items={["Batch tracking", "Live fermentation", "RAPT Pill"]} />
                 </div>
               </SpotlightCard>
 
@@ -353,6 +305,56 @@ export default function Home() {
                     height={720}
                     loading="lazy"
                   />
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-loverisse">
+                <div className="pcard-media">
+                  <img
+                    src="/projects/loverisse/campaign-card.webp"
+                    alt="Loverisse planning overview with RSVP totals and a wedding countdown, over a couple walking through a sunlit estate courtyard"
+                    width={1600}
+                    height={1000}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="pcard-copy">
+                  <div className="pcard-top">
+                    <span className="pill">Wedding platform</span>
+                    <span className="status">In development</span>
+                  </div>
+                  <h3>Loverisse</h3>
+                  <p>
+                    Create a digital wedding invitation and matching website, share event details, and manage your guest
+                    list and RSVPs in one place.
+                  </p>
+                  <ul className="checks">
+                    <li>Digital invitations & wedding websites</li>
+                    <li>Guest lists & RSVP workflows</li>
+                    <li>Event information in one place</li>
+                  </ul>
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-brewos">
+                <div className="pcard-media">
+                  <img
+                    src="/projects/brewos/campaign.webp"
+                    alt="BrewOS live fermentation chart of gravity, temperature and ABV, beside a stainless steel fermenter tap and a hand holding hop pellets"
+                    width={1600}
+                    height={1000}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="pcard-copy">
+                  <span className="pill">Brewery management</span>
+                  <h3>BrewOS</h3>
+                  <p>
+                    Brewery management software bringing production workflows, batch tracking, and live fermentation
+                    monitoring into one operational workspace. RAPT Pill integration connects fermentation telemetry
+                    with the batch it belongs to.
+                  </p>
+                  <Tags items={["Batch tracking", "Live fermentation", "RAPT Pill"]} />
                 </div>
               </SpotlightCard>
             </div>
