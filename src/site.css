@@ -168,7 +168,8 @@ body { margin: 0; }
 .client-copy h3 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; font-weight: 600; }
 .client-copy p { margin: 0; color: var(--muted); font-size: 15.5px; }
 .client-copy .kicker { margin-bottom: 8px; }
-.client-copy .btn { align-self: flex-start; }
+.client-copy .btn, .client-copy .status { align-self: flex-start; }
+.client-copy .status { min-height: 42px; }
 
 /* ---------- Services ---------- */
 .svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

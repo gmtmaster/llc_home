@@ -75,7 +75,16 @@ const serviceCards = [
 ];
 const services = serviceCards.map((card, index) => ({ ...card, href: servicePages[index].path }));
 
-const clients = [
+type Client = {
+  name: string;
+  id: string;
+  kind: string;
+  text: string;
+  image: string;
+  alt: string;
+} & ({ url: string; host: string; inProgress?: never } | { url?: never; host?: never; inProgress: true });
+
+const clients: Client[] = [
   {
     name: "FM Euro Cars",
     id: "work-fm-euro-cars",
@@ -89,12 +98,31 @@ const clients = [
   {
     name: "Bognart",
     id: "work-bognart",
-    kind: "Interior design",
-    text: "A portfolio for Bognár Csenge’s interior design studio, with room-by-room project photography, design services, and a route to request a quote.",
+    kind: "Interior design studio",
+    text: "A bilingual Hungarian and English website for Bognár Csenge’s interior design studio, with photorealistic interiors, immersive scroll-driven stories built with GSAP and Lenis, an SEO-ready structure, and an integrated quote request and admin system.",
     url: "https://bognart.com/",
     host: "bognart.com",
     image: "/websites/bognart.webp",
-    alt: "Bognart’s website portfolio featuring residential interiors in warm, natural tones",
+    alt: "Bognart homepage with the headline “Spaces that feel like coming home.” over a photorealistic dining room with a marble table and globe chandelier",
+  },
+  {
+    name: "LekoBrew",
+    id: "work-lekobrew",
+    kind: "Craft brewing brand website",
+    text: "A bilingual English and Hungarian brand website for LEKO Brewing Co. A scroll-driven 3D can studio introduces the four-beer lineup, followed by the brewery’s story, tasting profiles, The Drop release page with batch alerts, and a Brewing Club signup.",
+    url: "https://lekobrew.com/",
+    host: "lekobrew.com",
+    image: "/websites/lekobrew.webp",
+    alt: "LEKO Brewing Co. homepage with the headline “Beer in good form.” beside 3D-rendered cans of Daylight Haze, Western Tide, Hazy Affair and Sweet Illusion",
+  },
+  {
+    name: "Residential Cleaning",
+    id: "work-residential-cleaning",
+    kind: "Local service business",
+    text: "A website for a residential cleaning business in Fort Myers, Florida. A conversion-focused, fully responsive homepage presents each service with starting prices and a scope comparison, leads to a short quote request form, and connects to local SEO service and area pages.",
+    inProgress: true,
+    image: "/websites/residential-cleaning.webp",
+    alt: "Residential cleaning homepage design with the headline “A cleaner home. A little more time for you.” beside a sunlit Florida living room",
   },
 ];
 
@@ -416,7 +444,7 @@ export default function Home() {
                         <i />
                         <i />
                       </span>
-                      <span className="url">{c.host}</span>
+                      <span className="url">{c.host ?? "In development"}</span>
                     </div>
                     <img src={c.image} alt={c.alt} width={1440} height={810} loading="lazy" />
                   </div>
@@ -426,10 +454,14 @@ export default function Home() {
                       <h3>{c.name}</h3>
                       <p>{c.text}</p>
                     </div>
-                    <a className="btn btn-glass btn-sm" href={c.url}>
-                      View website <ArrowUpRight size={16} aria-hidden="true" />
-                      <span className="sr-only"> for {c.name}</span>
-                    </a>
+                    {c.url ? (
+                      <a className="btn btn-glass btn-sm" href={c.url}>
+                        View website <ArrowUpRight size={16} aria-hidden="true" />
+                        <span className="sr-only"> for {c.name}</span>
+                      </a>
+                    ) : (
+                      <span className="status">Work in progress</span>
+                    )}
                   </div>
                 </article>
               ))}
