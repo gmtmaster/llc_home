@@ -75,7 +75,16 @@ const serviceCards = [
 ];
 const services = serviceCards.map((card, index) => ({ ...card, href: servicePages[index].path }));
 
-const clients = [
+type Client = {
+  name: string;
+  id: string;
+  kind: string;
+  text: string;
+  image: string;
+  alt: string;
+} & ({ url: string; host: string; inProgress?: never } | { url?: never; host?: never; inProgress: true });
+
+const clients: Client[] = [
   {
     name: "FM Euro Cars",
     id: "work-fm-euro-cars",
@@ -89,12 +98,31 @@ const clients = [
   {
     name: "Bognart",
     id: "work-bognart",
-    kind: "Interior design",
-    text: "A portfolio for Bognár Csenge’s interior design studio, with room-by-room project photography, design services, and a route to request a quote.",
+    kind: "Interior design studio",
+    text: "A bilingual Hungarian and English website for Bognár Csenge’s interior design studio, with photorealistic interiors, immersive scroll-driven stories built with GSAP and Lenis, an SEO-ready structure, and an integrated quote request and admin system.",
     url: "https://bognart.com/",
     host: "bognart.com",
     image: "/websites/bognart.webp",
-    alt: "Bognart’s website portfolio featuring residential interiors in warm, natural tones",
+    alt: "Bognart homepage with the headline “Spaces that feel like coming home.” over a photorealistic dining room with a marble table and globe chandelier",
+  },
+  {
+    name: "LekoBrew",
+    id: "work-lekobrew",
+    kind: "Craft brewing brand website",
+    text: "A bilingual English and Hungarian brand website for LEKO Brewing Co. A scroll-driven 3D can studio introduces the four-beer lineup, followed by the brewery’s story, tasting profiles, The Drop release page with batch alerts, and a Brewing Club signup.",
+    url: "https://lekobrew.com/",
+    host: "lekobrew.com",
+    image: "/websites/lekobrew.webp",
+    alt: "LEKO Brewing Co. homepage with the headline “Beer in good form.” beside 3D-rendered cans of Daylight Haze, Western Tide, Hazy Affair and Sweet Illusion",
+  },
+  {
+    name: "Residential Cleaning",
+    id: "work-residential-cleaning",
+    kind: "Local service business",
+    text: "A website for a residential cleaning business in Fort Myers, Florida. A conversion-focused, fully responsive homepage presents each service with starting prices and a scope comparison, leads to a short quote request form, and connects to local SEO service and area pages.",
+    inProgress: true,
+    image: "/websites/residential-cleaning.webp",
+    alt: "Residential cleaning homepage design with the headline “A cleaner home. A little more time for you.” beside a sunlit Florida living room",
   },
 ];
 
@@ -212,10 +240,10 @@ export default function Home() {
           </div>
           <div className="hero-strip">
             <span>Built by Maestral</span>
-            <a href="#product-loverisse">Loverisse</a>
-            <a href="#product-uplinked">Uplinked</a>
-            <a href="#product-brewos">BrewOS</a>
+            <a href="#product-tidelink">Tidelink</a>
             <a href="#product-wearable">Wearable Platform</a>
+            <a href="#product-loverisse">Loverisse</a>
+            <a href="#product-brewos">BrewOS</a>
           </div>
         </section>
 
@@ -234,74 +262,26 @@ export default function Home() {
             />
 
             <div className="product-grid">
-              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-loverisse">
+              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(255, 106, 61, 0.18)" data-reveal id="product-tidelink">
                 <div className="pcard-copy">
                   <div className="pcard-top">
-                    <span className="pill">Wedding platform</span>
-                    <span className="status">In development</span>
+                    <span className="pill">Creator tools</span>
                   </div>
-                  <h3>Loverisse</h3>
-                  <p>
-                    Create a digital wedding invitation and matching website, share event details, and manage your guest
-                    list and RSVPs in one place.
-                  </p>
-                  <ul className="checks">
-                    <li>Digital invitations & wedding websites</li>
-                    <li>Guest lists & RSVP workflows</li>
-                    <li>Event information in one place</li>
-                  </ul>
-                </div>
-                <div className="pcard-media">
-                  <img
-                    src="/projects/loverisse/campaign.webp"
-                    alt="Loverisse planning overview with RSVP totals and a wedding countdown, over a couple walking through a sunlit estate courtyard"
-                    width={2304}
-                    height={1152}
-                    loading="lazy"
-                  />
-                </div>
-              </SpotlightCard>
-
-              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-uplinked">
-                <div className="pcard-media">
-                  <img
-                    src="/projects/uplinked/campaign.webp"
-                    alt="Uplinked analytics dashboard beside three creator profiles on phones in the Pop, Afterhours and Editorial looks"
-                    width={1600}
-                    height={1000}
-                    loading="lazy"
-                  />
-                </div>
-                <div className="pcard-copy">
-                  <span className="pill">Creator tools</span>
-                  <h3>Uplinked</h3>
+                  <h3>Tidelink</h3>
                   <p>
                     A home for a creator’s links, content, and audience, with a product direction spanning publishing,
                     memberships, and profile analytics.
                   </p>
                   <Tags items={["Publishing", "Memberships", "Analytics"]} />
                 </div>
-              </SpotlightCard>
-
-              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-brewos">
                 <div className="pcard-media">
                   <img
-                    src="/projects/brewos/campaign.webp"
-                    alt="BrewOS live fermentation chart of gravity, temperature and ABV, beside a stainless steel fermenter tap and a hand holding hop pellets"
+                    src="/projects/tidelink/campaign.webp"
+                    alt="Tidelink analytics dashboard beside three creator profiles on phones in the Pop, Afterhours and Editorial looks"
                     width={1600}
                     height={1000}
                     loading="lazy"
                   />
-                </div>
-                <div className="pcard-copy">
-                  <span className="pill">Brewery management</span>
-                  <h3>BrewOS</h3>
-                  <p>
-                    Brewery management software bringing production workflows, batch tracking, and live fermentation
-                    monitoring into one operational workspace. RAPT Pill integration connects fermentation telemetry
-                    with the batch it belongs to.
-                  </p>
-                  <Tags items={["Batch tracking", "Live fermentation", "RAPT Pill"]} />
                 </div>
               </SpotlightCard>
 
@@ -325,6 +305,56 @@ export default function Home() {
                     height={720}
                     loading="lazy"
                   />
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-loverisse">
+                <div className="pcard-media">
+                  <img
+                    src="/projects/loverisse/campaign-card.webp"
+                    alt="Loverisse planning overview with RSVP totals and a wedding countdown, over a couple walking through a sunlit estate courtyard"
+                    width={1600}
+                    height={1000}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="pcard-copy">
+                  <div className="pcard-top">
+                    <span className="pill">Wedding platform</span>
+                    <span className="status">In development</span>
+                  </div>
+                  <h3>Loverisse</h3>
+                  <p>
+                    Create a digital wedding invitation and matching website, share event details, and manage your guest
+                    list and RSVPs in one place.
+                  </p>
+                  <ul className="checks">
+                    <li>Digital invitations & wedding websites</li>
+                    <li>Guest lists & RSVP workflows</li>
+                    <li>Event information in one place</li>
+                  </ul>
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-half" spotlightColor="rgba(165, 216, 255, 0.22)" data-reveal id="product-brewos">
+                <div className="pcard-media">
+                  <img
+                    src="/projects/brewos/campaign.webp"
+                    alt="BrewOS live fermentation chart of gravity, temperature and ABV, beside a stainless steel fermenter tap and a hand holding hop pellets"
+                    width={1600}
+                    height={1000}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="pcard-copy">
+                  <span className="pill">Brewery management</span>
+                  <h3>BrewOS</h3>
+                  <p>
+                    Brewery management software bringing production workflows, batch tracking, and live fermentation
+                    monitoring into one operational workspace. RAPT Pill integration connects fermentation telemetry
+                    with the batch it belongs to.
+                  </p>
+                  <Tags items={["Batch tracking", "Live fermentation", "RAPT Pill"]} />
                 </div>
               </SpotlightCard>
             </div>
@@ -416,7 +446,7 @@ export default function Home() {
                         <i />
                         <i />
                       </span>
-                      <span className="url">{c.host}</span>
+                      <span className="url">{c.host ?? "In development"}</span>
                     </div>
                     <img src={c.image} alt={c.alt} width={1440} height={810} loading="lazy" />
                   </div>
@@ -426,10 +456,14 @@ export default function Home() {
                       <h3>{c.name}</h3>
                       <p>{c.text}</p>
                     </div>
-                    <a className="btn btn-glass btn-sm" href={c.url}>
-                      View website <ArrowUpRight size={16} aria-hidden="true" />
-                      <span className="sr-only"> for {c.name}</span>
-                    </a>
+                    {c.url ? (
+                      <a className="btn btn-glass btn-sm" href={c.url}>
+                        View website <ArrowUpRight size={16} aria-hidden="true" />
+                        <span className="sr-only"> for {c.name}</span>
+                      </a>
+                    ) : (
+                      <span className="status">Work in progress</span>
+                    )}
                   </div>
                 </article>
               ))}
