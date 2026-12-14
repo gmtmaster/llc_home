@@ -241,7 +241,7 @@ export default function Home() {
           <div className="hero-strip">
             <span>Built by Maestral</span>
             <a href="#product-tidelink">Tidelink</a>
-            <a href="#product-wearable">Wearable Platform</a>
+            <a href="#product-pulse">PULSE</a>
             <a href="#product-loverisse">Loverisse</a>
             <a href="#product-brewos">BrewOS</a>
           </div>
@@ -285,26 +285,80 @@ export default function Home() {
                 </div>
               </SpotlightCard>
 
-              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(242, 194, 48, 0.16)" data-reveal id="product-wearable">
+              <SpotlightCard className="pcard pcard-feature pcard-wear pcard-pulse" spotlightColor="rgba(163, 152, 239, 0.18)" data-reveal id="product-pulse">
                 <div className="pcard-copy">
                   <div className="pcard-top">
-                    <span className="pill">Hardware + iOS</span>
+                    <span className="pill">Wearable Technology · Health &amp; Performance</span>
                   </div>
-                  <h3>Wearable Platform</h3>
+                  <h3>PULSE</h3>
+                  <p className="pcard-lede">Understand your body. Elevate your performance.</p>
                   <p>
-                    A wearable and companion iOS app that bring sleep, recovery, and strain into a daily overview so
-                    you can see how training and rest shape your trends.
+                    PULSE is a connected health and performance platform that transforms wearable data into meaningful
+                    insights across recovery, sleep, strain, cardiovascular health and long-term health trends. The
+                    platform combines a native iOS application, Bluetooth wearable connectivity, custom physiological
+                    analytics, dedicated backend infrastructure and an authenticated web dashboard.
                   </p>
-                  <Tags items={["Sleep", "Recovery", "Strain"]} />
-                </div>
-                <div className="pcard-media wear-media">
-                  <img
-                    src="/projects/wearable/industrial-sunset.webp"
-                    alt="Woven wearable band beside the iOS app’s sleep, recovery, and strain scores"
-                    width={1440}
-                    height={720}
-                    loading="lazy"
+                  <Tags
+                    items={[
+                      "Native iOS",
+                      "Bluetooth LE",
+                      "Wearable data processing",
+                      "Physiological analytics",
+                      "Rust + Swift",
+                      "Backend infrastructure",
+                      "Secure account auth",
+                      "Web dashboard",
+                      "Data visualization",
+                      "Long-term trends",
+                    ]}
                   />
+                  <a className="btn btn-glass btn-sm pcard-link" href="https://pulse-web-seven-xi.vercel.app">
+                    Visit PULSE <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+                <div className="pcard-media">
+                  <picture>
+                    <source media="(max-width: 640px)" srcSet="/projects/pulse/mobile.webp" width={900} height={1125} />
+                    <img
+                      src="/projects/pulse/cover.webp"
+                      alt="PULSE iOS app on two iPhones showing the Today overview with Sleep, Recovery and Strain rings and the Recovery screen"
+                      width={1600}
+                      height={800}
+                      loading="lazy"
+                    />
+                  </picture>
+                </div>
+                <div className="pulse-gallery">
+                  <figure>
+                    <img
+                      src="/projects/pulse/platform.webp"
+                      alt="PULSE web dashboard in a browser with seven-day Recovery and Strain charts, beside the iOS app"
+                      width={1600}
+                      height={800}
+                      loading="lazy"
+                    />
+                    <figcaption>iOS app and web dashboard</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="/projects/pulse/healthspan.webp"
+                      alt="The native PULSE Healthspan orb showing PULSE Age, with the Pace of Aging scale and the Healthspan screen"
+                      width={1600}
+                      height={800}
+                      loading="lazy"
+                    />
+                    <figcaption>Healthspan</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="/projects/pulse/app-showcase.webp"
+                      alt="Five PULSE iOS screens: Recovery, Sleep, Strain, Healthspan and the membership profile"
+                      width={1600}
+                      height={800}
+                      loading="lazy"
+                    />
+                    <figcaption>Recovery, sleep, strain, Healthspan and membership</figcaption>
+                  </figure>
                 </div>
               </SpotlightCard>
 
@@ -358,7 +412,7 @@ export default function Home() {
                 </div>
               </SpotlightCard>
             </div>
-            <p className="fineprint">Loverisse and wearable previews show sample data.</p>
+            <p className="fineprint">Loverisse and PULSE previews show synthetic sample data. PULSE images are iOS simulator and web dashboard captures in its Industrial Sunset marketing theme. PULSE provides wellness insights and is not a medical device.</p>
           </div>
         </section>
 

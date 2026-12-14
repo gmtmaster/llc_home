@@ -99,7 +99,7 @@ export default function PrivacyNotice() {
               </p>
               <p>
                 Applications featured here, including the wedding platform,
-                Tidelink, BrewOS, and the wearable platform, are separate
+                Tidelink, BrewOS, and PULSE, are separate
                 services. Their account, customer-content, payment, and
                 health-data processing is outside this notice and must be
                 explained in the notice applicable to the relevant product.
