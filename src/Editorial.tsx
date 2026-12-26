@@ -1,3 +1,4 @@
+import Capital from "./Capital";
 import { ArrowUpRight } from "lucide-react";
 import { articles, services } from "./editorialContent";
 import type { EditorialPage } from "./editorialContent";
@@ -24,7 +25,7 @@ export default function Editorial({
     <div className="site">
       <a className="skip" href="#main">Skip to content</a>
       <SiteNav items={nav} active={parent} />
-      <main id="main">
+      {project ? <Capital /> : <main id="main">
         <div className="editorial-hero">
           <div className="container">
             <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -32,7 +33,6 @@ export default function Editorial({
               <span aria-hidden="true">/</span>
               {page ? <a href={parent}>{label}</a> : <span aria-current="page">{label}</span>}
             </nav>
-            {project && <p className="pill">AI-Driven Capital Management System · Work in Progress</p>}
             <h1>{heading}{!heading.endsWith("?") && <span className="y" aria-hidden="true">.</span>}</h1>
             {page && <p className="editorial-lead">{page.description}</p>}
             {kind === "insights" && <p className="editorial-lead">Practical guides to planning, launching, and looking after a website.</p>}
@@ -41,13 +41,6 @@ export default function Editorial({
         {page && (
           <div className="container editorial-body">
             <div className="editorial-copy">
-              {project && (
-                <figure style={{ margin: 0 }}>
-                  <img src="/projects/capital/terminal.webp" width={1600} height={1000} style={{ width: "100%", height: "auto" }}
-                    alt="Black and amber research terminal with an income statement and charts" />
-                  <figcaption>Private prototype with a demonstration header. Financial figures shown for illustration.</figcaption>
-                </figure>
-              )}
               {page.sections.map(({ heading: title, paragraphs, items, link }) => (
                 <section key={title}>
                   <h2>{title}</h2>
@@ -61,20 +54,14 @@ export default function Editorial({
                 {page.next.label} <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </div>
-            {project ? (
-              <aside className="editorial-aside">
-                <h2>Featured project</h2>
-                <p>Financial Technology / Artificial Intelligence</p>
-                <p>Active research and development · Private prototype</p>
-              </aside>
-            ) : <aside className="editorial-aside" aria-labelledby="related-title">
+            <aside className="editorial-aside" aria-labelledby="related-title">
               <h2 id="related-title">{kind === "service" ? "Explore services" : "More insights"}</h2>
               <ul>
                 {(kind === "service" ? services : articles).filter(({ path }) => page.path !== path).map(({ path, heading: title }) => (
                   <li key={path}><a href={path}>{title}</a></li>
                 ))}
               </ul>
-            </aside>}
+            </aside>
           </div>
         )}
         {kind === "insights" && (
@@ -88,7 +75,7 @@ export default function Editorial({
           </div>
         )}
         {kind === "404" && <div className="container"><a className="btn btn-yellow" href="/">Back to Maestral</a></div>}
-      </main>
+      </main>}
       <footer className="footer editorial-footer">
         <div className="container editorial-footer-inner">
           <a href="/" className="footer-brand">Maestral Technologies<span className="y">.</span></a>

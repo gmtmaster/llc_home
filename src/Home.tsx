@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -10,15 +10,63 @@ import {
   PanelsTopLeft,
   Wrench,
 } from "lucide-react";
-import GradientASCII from "./rb/GradientASCII/GradientASCII";
+
 import SiteNav from "./SiteNav";
 import Pricing from "./Pricing";
 import { services as servicePages } from "./editorialContent";
 import SpotlightCard from "./rb/SpotlightCard/SpotlightCard";
-import ShinyText from "./rb/ShinyText/ShinyText";
+
 import ContactForm from "./ContactForm";
 import useReveal from "./useReveal";
 import "./site.css";
+
+const GradientASCII = lazy(() => import("./rb/GradientASCII/GradientASCII"));
+
+function Horizon() {
+  const [animated, setAnimated] = useState(false);
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)");
+    const hero = document.getElementById("top")!;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && motion.matches) setAnimated(true);
+    });
+    const sync = () => {
+      if (!motion.matches) setAnimated(false);
+      else if (hero.getBoundingClientRect().bottom > 0) setAnimated(true);
+    };
+    observer.observe(hero);
+    motion.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+    };
+  }, []);
+  return animated ? (
+    <Suspense fallback={null}>
+      <GradientASCII
+        dpr={1}
+        fontFamily={`"Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`}
+        colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
+        shape="horizon"
+        characters=" =+xX0S8#@"
+        cellSize={18}
+        density={0.8}
+        glyphOpacity={0.85}
+        glow={0.2}
+        flicker={0.2}
+        softness={0.5}
+        flow={0.5}
+        speed={1}
+        gradientOpacity={0.9}
+        grain={0.08}
+        mouseInteraction
+        scrambleRadius={0.1}
+        clickEffect="wave"
+        intro
+      />
+    </Suspense>
+  ) : null;
+}
 
 const NAV = [
   { label: "Products", href: "#products" },
@@ -158,7 +206,7 @@ function SectionHead({
   );
 }
 
-export default function Home() {
+export default function Home({ onPrivacy }: { onPrivacy: () => void }) {
   useReveal();
   const [active, setActive] = useState<string>("");
 
@@ -174,13 +222,13 @@ export default function Home() {
       { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5] },
     );
     els.forEach((el) => io.observe(el));
-    const onTop = () => {
-      if (window.scrollY < window.innerHeight * 0.5) setActive("");
-    };
-    window.addEventListener("scroll", onTop, { passive: true });
+    const top = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setActive("");
+    }, { threshold: 0.5 });
+    top.observe(document.getElementById("top")!);
     return () => {
       io.disconnect();
-      window.removeEventListener("scroll", onTop);
+      top.disconnect();
     };
   }, []);
 
@@ -193,32 +241,13 @@ export default function Home() {
         {/* ---------------- Hero ---------------- */}
         <section className="hero" id="top" aria-labelledby="hero-title">
           <div className="hero-bg" aria-hidden="true">
-            <GradientASCII
-              fontFamily={`"Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`}
-              colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
-              shape="horizon"
-              characters=" =+xX0S8#@"
-              cellSize={18}
-              density={0.8}
-              glyphOpacity={0.85}
-              glow={0.2}
-              flicker={0.2}
-              softness={0.5}
-              flow={0.5}
-              speed={1}
-              gradientOpacity={0.9}
-              grain={0.08}
-              mouseInteraction
-              scrambleRadius={0.1}
-              clickEffect="wave"
-              intro
-            />
+            <Horizon />
           </div>
           <div className="hero-fade" aria-hidden="true" />
           <div className="hero-inner">
             <div className="badge">
               <span className="badge-dot" aria-hidden="true" />
-              <ShinyText text="Maestral Technologies · Software & systems" color="#aab6c8" shineColor="#ffffff" speed={3} />
+              <span className="brand-shine">Maestral Technologies · Software & systems</span>
             </div>
             <h1 id="hero-title">
               Digital products.
@@ -278,6 +307,7 @@ export default function Home() {
                 <div className="pcard-media">
                   <img
                     src="/projects/tidelink/campaign.webp"
+                    srcSet="/projects/tidelink/campaign-640.webp 640w, /projects/tidelink/campaign.webp 1600w" sizes="(max-width: 800px) 94vw, 600px"
                     alt="Tidelink analytics dashboard beside three creator profiles on phones in the Pop, Afterhours and Editorial looks"
                     width={1600}
                     height={1000}
@@ -292,12 +322,12 @@ export default function Home() {
                   <h3>Maestral Capital</h3>
                   <strong>AI-Driven Capital Management System</strong>
                   <p>An institutional financial intelligence platform in development, bringing together AI-assisted research, quantitative analysis, financial modelling and portfolio management.</p>
-                  <Tags items={["Work in Progress", "Private prototype"]} />
+                  <Tags items={["In development", "Private prototype"]} />
                   <a className="copy-link" href="/projects/maestral-capital">Explore Maestral Capital →</a>
                 </div>
                 <div className="pcard-media">
-                  <img src="/projects/capital/terminal.webp" width={1600} height={1000} loading="lazy"
-                    alt="Desktop monitor showing the Maestral Capital research desk with demonstration data" />
+                  <img src="/projects/capital/terminal.webp" srcSet="/projects/capital/terminal-800.webp 800w, /projects/capital/terminal.webp 1600w" sizes="(max-width: 800px) 94vw, 620px" width={1600} height={1000} loading="lazy"
+                    alt="Maestral Capital workstation with income statement and revenue charts" />
                 </div>
               </SpotlightCard>
 
@@ -382,6 +412,7 @@ export default function Home() {
                 <div className="pcard-media">
                   <img
                     src="/projects/loverisse/campaign-card.webp"
+                    srcSet="/projects/loverisse/campaign-card-640.webp 640w, /projects/loverisse/campaign-card.webp 1600w" sizes="(max-width: 800px) 94vw, 600px"
                     alt="Loverisse planning overview with RSVP totals and a wedding countdown, over a couple walking through a sunlit estate courtyard"
                     width={1600}
                     height={1000}
@@ -410,6 +441,7 @@ export default function Home() {
                 <div className="pcard-media">
                   <img
                     src="/projects/brewos/campaign.webp"
+                    srcSet="/projects/brewos/campaign-640.webp 640w, /projects/brewos/campaign.webp 1600w" sizes="(max-width: 800px) 94vw, 600px"
                     alt="BrewOS live fermentation chart of gravity, temperature and ABV, beside a stainless steel fermenter tap and a hand holding hop pellets"
                     width={1600}
                     height={1000}
@@ -461,6 +493,7 @@ export default function Home() {
               <figure className="philo-media">
                 <img
                   src="/images/city-perspective.webp"
+                    srcSet="/images/city-perspective-640.webp 640w, /images/city-perspective.webp 1024w" sizes="(max-width: 800px) 94vw, 600px"
                   alt="Glass office towers in the City of London at dusk, with the Gherkin between them"
                   width="1024"
                   height="683"
@@ -518,7 +551,7 @@ export default function Home() {
                       </span>
                       <span className="url">{c.host ?? "In development"}</span>
                     </div>
-                    <img src={c.image} alt={c.alt} width={1440} height={810} loading="lazy" />
+                    <img src={c.image} srcSet={`${c.image.replace(".webp", "-640.webp")} 640w, ${c.image} 1440w`} sizes="(max-width: 800px) 94vw, 580px" alt={c.alt} width={1440} height={810} loading="lazy" />
                   </div>
                   <div className="client-copy">
                     <div>
@@ -614,7 +647,7 @@ export default function Home() {
           </div>
           <div className="footer-details">
             <a href="/insights">Insights</a>
-            <a href="#privacy-policy" className="footer-privacy-link">
+            <a href="#privacy-policy" onClick={onPrivacy} className="footer-privacy-link">
               Privacy Policy
             </a>
             <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Maestral Technologies LLC</p>

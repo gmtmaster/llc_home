@@ -1,4 +1,5 @@
 'use client';
+import { nextFrame, cancelFrame } from "../../frames";
 
 import {
   useEffect,
@@ -273,7 +274,10 @@ const PillNav = ({
 
   const palette = THEMES[theme] ?? THEMES.dark;
   const vars: Record<string, string> = { ...palette, ...(SIZES[size] ?? SIZES.md) };
-  if (surface === 'glass') vars['--pn-blur'] = 'blur(20px) saturate(1.6)';
+  if (surface === 'glass') {
+    vars['--pn-blur'] = 'none';
+    if (theme === 'dark') vars['--pn-surface'] = 'rgba(38, 35, 46, 0.94)';
+  }
   if (surface === 'solid') {
     vars['--pn-surface'] = palette['--pn-solid'];
     vars['--pn-blur'] = 'none';
@@ -491,13 +495,13 @@ const PillNav = ({
       }
 
       render();
-      if (busy) raf = requestAnimationFrame(tick);
+      if (busy) raf = nextFrame(tick);
     };
 
     const wake = () => {
       if (!raf) {
         last = 0;
-        raf = requestAnimationFrame(tick);
+        raf = nextFrame(tick);
       }
     };
 
@@ -578,7 +582,7 @@ const PillNav = ({
     window.addEventListener('pointercancel', engine.release);
 
     return () => {
-      cancelAnimationFrame(raf);
+      cancelFrame(raf);
       window.clearTimeout(timer);
       resizeObserver.disconnect();
       window.removeEventListener('pointerup', engine.release);

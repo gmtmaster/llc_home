@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-// Lightweight "blur fade" on scroll (the Magic UI Blur Fade pattern) for
+// Reveal sections as they approach the viewport. Observe only
 // elements marked with [data-reveal]. Skipped entirely for reduced motion.
 export default function useReveal() {
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function useReveal() {
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px 120px 0px", threshold: 0 },
     );
     document.documentElement.classList.add("reveal-enabled");
     els.forEach((el) => io.observe(el));

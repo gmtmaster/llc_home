@@ -1,11 +1,11 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import PrivacyNotice from "./PrivacyNotice";
 // The production privacy page is reused unchanged, with its original stylesheet
 // injected only while it is shown so it cannot affect the new homepage.
 import legacyCss from "./App.css?inline";
 
 export default function PrivacyPage() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const style = document.createElement("style");
     style.textContent = legacyCss;
     document.head.appendChild(style);

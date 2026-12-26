@@ -11,7 +11,7 @@ export default function SiteNav({
     <header className="nav-wrap">
       <PillNav
         logo={<span className="nav-logo" aria-hidden="true">m<i>.</i></span>}
-        logoAlt="Maestral Technologies home"
+        logoAlt="m. — Maestral Technologies home"
         logoHref={home ? "#top" : "/"}
         items={items}
         activeHref={active}

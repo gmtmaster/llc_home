@@ -1,0 +1,42 @@
+.capital {
+  --amber: #ffb437;
+  background: #0b0c0f;
+  color: #f9f7f2;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.65;
+}
+.capital .container { padding-block: clamp(64px, 8vw, 124px); }
+.capital .cap-intro { padding-top: clamp(116px, 10vw, 154px); }
+.cap-label, .cap-line span, .capital dt {
+  font: 500 14px/1.5 var(--font-mono);
+  color: var(--amber);
+}
+.cap-label { text-decoration: none; }
+.cap-label:hover { text-decoration: underline; }
+.capital h1, .capital h2, .capital p, .capital figure, .capital dl, .capital dd { margin: 0; }
+.capital h1 { font-size: clamp(36px, 8.7vw, 122px); line-height: 1.08; letter-spacing: -.061em; font-weight: 550; margin-block: 24px; }
+.cap-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #423e38; padding-top: 24px; }
+.cap-line span { display: flex; align-items: center; gap: 10px; }
+.cap-line span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.capital p { max-width: 62ch; color: #c6c6ca; }
+.capital p + p { margin-top: 1em; }
+.capital figure { margin-top: clamp(28px, 4vw, 58px); }
+.capital img { width: 100%; height: auto; display: block; }
+.capital figcaption { margin-top: 14px; font-size: 14px; color: #b2b1ad; }
+.cap-split, .cap-desk { display: grid; grid-template-columns: 4fr 5fr; gap: 8%; }
+.capital h2 { font-size: clamp(34px, 4.1vw, 62px); font-weight: 550; line-height: 1.09; letter-spacing: -.045em; text-wrap: balance; }
+.capital .cap-lead { color: inherit; font-size: clamp(23px, 2.25vw, 34px); line-height: 1.32; letter-spacing: -.028em; }
+.cap-paper { background: #f0eee8; color: #191814; }
+.cap-paper p { color: #484641; }
+.cap-research > p, .cap-close p { margin-block: 28px 44px; }
+.cap-desk { grid-template-columns: 1.4fr 1fr; gap: 5%; align-items: center; }
+.cap-desk img { border: 1px solid #403b32; }
+.cap-desk dl div { padding: 16px 0; border-top: 1px solid #393735; }
+.capital dd { font-size: 16px; margin-top: 6px; color: #cfced0; }
+.cap-analyst { background: linear-gradient(115deg, #342719, #191715 55%); }
+.cap-close { text-align: center; }
+.cap-close p { margin-inline: auto; }
+@media (max-width: 800px) {
+  .cap-split, .cap-desk { grid-template-columns: 1fr; gap: 28px; }
+  .cap-line { flex-direction: column; align-items: start; }
+}

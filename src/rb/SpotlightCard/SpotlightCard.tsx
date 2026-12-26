@@ -1,4 +1,5 @@
 'use client';
+import { nextFrame, cancelFrame } from "../../frames";
 
 import React, { useEffect, useRef } from 'react';
 
@@ -175,7 +176,7 @@ const SpotlightCard = ({
 
     const tick = (now: number) => {
       raf = 0;
-      if (!alive) return;
+      if (!alive || !state.visible) return;
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
@@ -218,17 +219,18 @@ const SpotlightCard = ({
       paint(s);
       const moving = Math.abs(tx - state.x) > 0.1 || Math.abs(ty - state.y) > 0.1;
       const settled = !moving && state.presence === target && state.flare === press;
-      if (!settled || (s.ambient && state.visible && !reduce)) raf = requestAnimationFrame(tick);
+      if (!settled || (s.ambient && state.visible && !reduce)) raf = nextFrame(tick);
     };
 
     const wake = () => {
-      if (raf || !alive) return;
+      if (raf || !alive || !state.visible) return;
       last = performance.now();
-      raf = requestAnimationFrame(tick);
+      raf = nextFrame(tick);
     };
     wakeRef.current = wake;
 
     const onMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
@@ -267,28 +269,40 @@ const SpotlightCard = ({
     };
 
     const observer = new IntersectionObserver(entries => {
-      state.visible = entries.some(entry => entry.isIntersecting);
-      if (state.visible) wake();
+      state.visible = entries[entries.length - 1].isIntersecting;
+      if (state.visible) {
+        track();
+        wake();
+      } else {
+        untrack();
+        pointer.active = false;
+      }
     });
-    observer.observe(root);
-    window.addEventListener('pointermove', onMove);
+
+    const track = () => {
+      window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    };
+    const untrack = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll, true);
+    };
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
-    window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    observer.observe(root);
     document.addEventListener('pointerout', onOut);
     root.addEventListener('pointerdown', onDown);
     root.addEventListener('focusin', onFocusIn);
     root.addEventListener('focusout', onFocusOut);
-    wake();
 
     return () => {
       alive = false;
-      cancelAnimationFrame(raf);
+      cancelFrame(raf);
       observer.disconnect();
-      window.removeEventListener('pointermove', onMove);
+      untrack();
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
-      window.removeEventListener('scroll', onScroll, { capture: true });
+
       document.removeEventListener('pointerout', onOut);
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('focusin', onFocusIn);

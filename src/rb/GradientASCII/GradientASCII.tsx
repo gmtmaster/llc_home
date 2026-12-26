@@ -1,4 +1,5 @@
 'use client';
+import { nextFrame, cancelFrame } from "../../frames";
 
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
 import './GradientASCII.css';
@@ -625,7 +626,7 @@ const GradientASCII = ({
     const release = () => {
       if (gl.isContextLost()) return;
       if (!ready && !linked()) {
-        requestAnimationFrame(release);
+        nextFrame(release);
         return;
       }
       programs.forEach(item => gl.deleteProgram(item.program));
@@ -815,7 +816,7 @@ const GradientASCII = ({
       if (disposed || !visible || document.hidden) return;
       if (!ready) {
         if (!gl.isContextLost() && !linked()) {
-          raf = requestAnimationFrame(frame);
+          raf = nextFrame(frame);
           return;
         }
         if (!programs.every(item => resolve(gl, item))) {
@@ -825,6 +826,11 @@ const GradientASCII = ({
         ready = true;
       }
       const s = settingsRef.current;
+      // Limit the multi-pass shader to about 30 Hz on a 60 Hz display.
+      if (last && now - last < 32 && !reduce) {
+        raf = nextFrame(frame);
+        return;
+      }
       const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
       last = now;
       if (!reduce) {
@@ -840,12 +846,12 @@ const GradientASCII = ({
       updateInput(dt);
       draw();
       const busy = !reduce || introClock < 1 || clicks.length > 0 || trail.length > 0;
-      if (busy) raf = requestAnimationFrame(frame);
+      if (busy) raf = nextFrame(frame);
       else last = 0;
     };
 
     function wake() {
-      if (!raf && !disposed && visible && !document.hidden) raf = requestAnimationFrame(frame);
+      if (!raf && !disposed && visible && !document.hidden) raf = nextFrame(frame);
     }
 
     const locate = (event: PointerEvent) => {
@@ -859,6 +865,7 @@ const GradientASCII = ({
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (!visible || reduce) return;
       locate(event);
       const s = settingsRef.current;
       if (!pointer.inside || !s.mouseInteraction || reduce) return;
@@ -878,6 +885,7 @@ const GradientASCII = ({
     };
 
     const onPointerDown = (event: PointerEvent) => {
+      if (!visible || reduce) return;
       locate(event);
       const s = settingsRef.current;
       if (!pointer.inside || !s.clickEffect || reduce) return;
@@ -894,7 +902,7 @@ const GradientASCII = ({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     const intersection = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
+      visible = entries[entries.length - 1].isIntersecting;
       if (visible) {
         last = 0;
         wake();
@@ -910,7 +918,7 @@ const GradientASCII = ({
     const dispose = () => {
       if (disposed) return;
       disposed = true;
-      cancelAnimationFrame(raf);
+      cancelFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
