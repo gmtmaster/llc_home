@@ -241,6 +241,7 @@ export default function Home() {
           <div className="hero-strip">
             <span>Built by Maestral</span>
             <a href="#product-tidelink">Tidelink</a>
+            <a href="#product-capital">Maestral Capital</a>
             <a href="#product-pulse">PULSE</a>
             <a href="#product-loverisse">Loverisse</a>
             <a href="#product-brewos">BrewOS</a>
@@ -282,6 +283,21 @@ export default function Home() {
                     height={1000}
                     loading="lazy"
                   />
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(255, 166, 60, 0.18)" data-reveal id="product-capital">
+                <div className="pcard-copy">
+                  <div className="pcard-top"><span className="pill">Financial Technology / Artificial Intelligence</span></div>
+                  <h3>Maestral Capital</h3>
+                  <strong>AI-Driven Capital Management System</strong>
+                  <p>An institutional financial intelligence platform in development, bringing together AI-assisted research, quantitative analysis, financial modelling and portfolio management.</p>
+                  <Tags items={["Work in Progress", "Private prototype"]} />
+                  <a className="copy-link" href="/projects/maestral-capital">Explore Maestral Capital →</a>
+                </div>
+                <div className="pcard-media">
+                  <img src="/projects/capital/terminal.webp" width={1600} height={1000} loading="lazy"
+                    alt="Desktop monitor showing the Maestral Capital research desk with demonstration data" />
                 </div>
               </SpotlightCard>
 

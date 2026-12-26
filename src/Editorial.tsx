@@ -5,6 +5,7 @@ import SiteNav from "./SiteNav";
 
 const nav = [
   { label: "Services", href: "/#services" },
+  { label: "Products", href: "/#products" },
   { label: "Work", href: "/#works" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Insights", href: "/insights" },
@@ -14,21 +15,24 @@ const nav = [
 export default function Editorial({
   page,
   kind,
-}: { page?: EditorialPage; kind: "service" | "article" | "insights" | "404" }) {
-  const label = { service: "Services", article: "Insights", insights: "Insights", "404": "Page unavailable" }[kind];
+}: { page?: EditorialPage; kind: "project" | "service" | "article" | "insights" | "404" }) {
+  const project = kind === "project";
+  const parent = project ? "/#products" : kind === "service" ? "/#services" : "/insights";
+  const label = { project: "Products", service: "Services", article: "Insights", insights: "Insights", "404": "Page unavailable" }[kind];
   const heading = page?.heading ?? (kind === "insights" ? "Website insights" : "Page not found");
   return (
     <div className="site">
       <a className="skip" href="#main">Skip to content</a>
-      <SiteNav items={nav} active={kind === "service" ? "/#services" : "/insights"} />
+      <SiteNav items={nav} active={parent} />
       <main id="main">
         <div className="editorial-hero">
           <div className="container">
             <nav className="breadcrumbs" aria-label="Breadcrumb">
               <a href="/">Home</a>
               <span aria-hidden="true">/</span>
-              {page ? <a href={kind === "service" ? "/#services" : "/insights"}>{label}</a> : <span aria-current="page">{label}</span>}
+              {page ? <a href={parent}>{label}</a> : <span aria-current="page">{label}</span>}
             </nav>
+            {project && <p className="pill">AI-Driven Capital Management System · Work in Progress</p>}
             <h1>{heading}{!heading.endsWith("?") && <span className="y" aria-hidden="true">.</span>}</h1>
             {page && <p className="editorial-lead">{page.description}</p>}
             {kind === "insights" && <p className="editorial-lead">Practical guides to planning, launching, and looking after a website.</p>}
@@ -37,6 +41,13 @@ export default function Editorial({
         {page && (
           <div className="container editorial-body">
             <div className="editorial-copy">
+              {project && (
+                <figure style={{ margin: 0 }}>
+                  <img src="/projects/capital/terminal.webp" width={1600} height={1000} style={{ width: "100%", height: "auto" }}
+                    alt="Black and amber research terminal with an income statement and charts" />
+                  <figcaption>Private prototype with a demonstration header. Financial figures shown for illustration.</figcaption>
+                </figure>
+              )}
               {page.sections.map(({ heading: title, paragraphs, items, link }) => (
                 <section key={title}>
                   <h2>{title}</h2>
@@ -50,14 +61,20 @@ export default function Editorial({
                 {page.next.label} <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </div>
-            <aside className="editorial-aside" aria-labelledby="related-title">
+            {project ? (
+              <aside className="editorial-aside">
+                <h2>Featured project</h2>
+                <p>Financial Technology / Artificial Intelligence</p>
+                <p>Active research and development · Private prototype</p>
+              </aside>
+            ) : <aside className="editorial-aside" aria-labelledby="related-title">
               <h2 id="related-title">{kind === "service" ? "Explore services" : "More insights"}</h2>
               <ul>
                 {(kind === "service" ? services : articles).filter(({ path }) => page.path !== path).map(({ path, heading: title }) => (
                   <li key={path}><a href={path}>{title}</a></li>
                 ))}
               </ul>
-            </aside>
+            </aside>}
           </div>
         )}
         {kind === "insights" && (

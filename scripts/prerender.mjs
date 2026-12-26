@@ -13,6 +13,7 @@ const escape = (value) => value.replace(/[&<>"']/g, (character) => ({
 
 function structuredData(route, url) {
   const organization = { "@type": "Organization", name: brand, url: origin };
+  if (route.kind === "project") return { "@type": "WebPage", name: route.title, description: route.description, url, publisher: organization, image: origin + "/projects/capital/terminal.webp" };
   if (route.kind === "home") return { "@type": "WebSite", name: brand, url, publisher: organization };
   if (route.kind === "insights") {
     return {
@@ -52,6 +53,12 @@ for (const route of routes) {
   const head = route.kind === "404"
     ? '<meta name="robots" content="noindex">'
     : [
+        ...(route.kind === "project" ? [
+          `<meta property="og:title" content="${escape(route.title)}">`,
+          `<meta property="og:description" content="${escape(route.description)}">`,
+          `<meta property="og:url" content="${url}">`,
+          `<meta property="og:image" content="${origin}/projects/capital/terminal.webp">`,
+        ] : []),
         `<link rel="canonical" href="${url}">`,
         `<script type="application/ld+json">${JSON.stringify({
           "@context": "https://schema.org",

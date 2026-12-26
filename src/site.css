@@ -126,6 +126,7 @@ body { margin: 0; }
 #product-loverisse .pcard-media { background: #e9e4d8; }
 #product-tidelink .pcard-media { aspect-ratio: 16 / 10; background: #121016; }
 .pcard-wear .pcard-media img { object-fit: cover; padding: 0; }
+#product-capital .pcard-media { aspect-ratio: 8 / 5; }
 .pcard-pulse .pcard-media { background: #0d0e10; }
 .pcard-pulse .pcard-media picture { display: block; width: 100%; height: 100%; }
 .pcard-lede { margin: -2px 0 14px !important; color: var(--text, #fff) !important; font-size: 19px !important; letter-spacing: -0.01em; }
