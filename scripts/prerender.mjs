@@ -3,6 +3,11 @@ import { dirname, join } from "node:path";
 import { brand, origin, render, routes } from "../dist-ssr/render.js";
 
 const template = await readFile("dist/index.html", "utf8");
+// Load route CSS before the browser paints the server-rendered markup.
+const manifest = JSON.parse(await readFile("dist/.vite/manifest.json", "utf8"));
+const editorialStyles = manifest["src/App.tsx"].css
+  .map((file) => `<link rel="stylesheet" crossorigin href="/${file}">`)
+  .join("\n    ");
 const escape = (value) => value.replace(/[&<>"']/g, (character) => ({
   "&": "&amp;",
   "<": "&lt;",
@@ -65,10 +70,11 @@ for (const route of routes) {
           ...structuredData(route, url),
         }).replaceAll("<", "\\u003c")}</script>`,
       ].join("\n    ");
+  const styles = route.path === "/" ? "" : editorialStyles;
   const html = template
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(route.title)}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, () => `<meta name="description" content="${escape(route.description)}">`)
-    .replace("</head>", () => `  ${head}\n  </head>`)
+    .replace("</head>", () => `  ${styles}\n    ${head}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${render(route.path)}</div>`);
   const output = join("dist", route.path === "/" ? "index.html" : `${route.path.slice(1)}.html`);
   await mkdir(dirname(output), { recursive: true });
