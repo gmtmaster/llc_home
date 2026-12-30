@@ -16,9 +16,11 @@ const escape = (value) => value.replace(/[&<>"']/g, (character) => ({
   "'": "&#39;",
 })[character]);
 
+const projectImage = route => route.path === "/projects/nutri" ? "/projects/nutri/hero.webp" : "/projects/capital/terminal.webp";
+
 function structuredData(route, url) {
   const organization = { "@type": "Organization", name: brand, url: origin };
-  if (route.kind === "project") return { "@type": "WebPage", name: route.title, description: route.description, url, publisher: organization, image: origin + "/projects/capital/terminal.webp" };
+  if (route.kind === "project") return { "@type": "WebPage", name: route.title, description: route.description, url, publisher: organization, image: origin + projectImage(route) };
   if (route.kind === "home") return { "@type": "WebSite", name: brand, url, publisher: organization };
   if (route.kind === "insights") {
     return {
@@ -62,7 +64,7 @@ for (const route of routes) {
           `<meta property="og:title" content="${escape(route.title)}">`,
           `<meta property="og:description" content="${escape(route.description)}">`,
           `<meta property="og:url" content="${url}">`,
-          `<meta property="og:image" content="${origin}/projects/capital/terminal.webp">`,
+          `<meta property="og:image" content="${origin}${projectImage(route)}">`,
         ] : []),
         `<link rel="canonical" href="${url}">`,
         `<script type="application/ld+json">${JSON.stringify({

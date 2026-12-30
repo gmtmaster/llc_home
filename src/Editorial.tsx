@@ -1,3 +1,5 @@
+import Nutri from "./Nutri";
+import { nutri } from "./nutriProduct";
 import Capital from "./Capital";
 import { ArrowUpRight } from "lucide-react";
 import { articles, services } from "./editorialContent";
@@ -25,7 +27,7 @@ export default function Editorial({
     <div className="site">
       <a className="skip" href="#main">Skip to content</a>
       <SiteNav items={nav} active={parent} />
-      {project ? <Capital /> : <main id="main">
+      {project && page?.path === nutri.path ? <Nutri /> : project ? <Capital /> : <main id="main">
         <div className="editorial-hero">
           <div className="container">
             <nav className="breadcrumbs" aria-label="Breadcrumb">

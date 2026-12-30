@@ -1,3 +1,4 @@
+import { nutri } from "./nutriProduct";
 import { articles, services } from "./editorialContent";
 import type { EditorialPage } from "./editorialContent";
 
@@ -38,6 +39,14 @@ function editorialRoute(page: EditorialPage, kind: "service" | "article" | "proj
 
 export const routes: Route[] = [
   homeRoute,
+  editorialRoute({
+    path: nutri.path,
+    heading: nutri.name,
+    title: nutri.name + " | " + nutri.tagline,
+    description: nutri.status + " at Maestral Technologies LLC. Explore " + nutri.name + " for iOS, its nutrition diary, widgets and Apple Health connectivity.",
+    sections: [],
+    next: { href: "/#products", label: "Back to products" },
+  }, "project"),
   editorialRoute({
     path: "/projects/maestral-capital",
     heading: "Maestral Capital",

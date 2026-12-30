@@ -1,3 +1,4 @@
+import { nutri } from "./nutriProduct";
 import { lazy, Suspense, useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -272,6 +273,7 @@ export default function Home({ onPrivacy }: { onPrivacy: () => void }) {
             <a href="#product-tidelink">Tidelink</a>
             <a href="#product-capital">Maestral Capital</a>
             <a href="#product-pulse">PULSE</a>
+            <a href="#product-nutri">{nutri.name}</a>
             <a href="#product-loverisse">Loverisse</a>
             <a href="#product-brewos">BrewOS</a>
           </div>
@@ -405,6 +407,22 @@ export default function Home({ onPrivacy }: { onPrivacy: () => void }) {
                     />
                     <figcaption>Recovery, sleep, strain, Healthspan and membership</figcaption>
                   </figure>
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard className="pcard pcard-feature pcard-wear" spotlightColor="rgba(97, 227, 193, .18)" data-reveal id="product-nutri">
+                <div className="pcard-copy">
+                  <div className="pcard-top">
+                    <span className="pill">Consumer Technology · Health &amp; Wellness</span>
+                    <span className="status">{nutri.status}</span>
+                  </div>
+                  <h3>{nutri.name}</h3>
+                  <p className="pcard-lede">{nutri.tagline}</p>
+                  <p>A native iOS tracker with transparent food data, intelligent meal logging, personal nutrition goals, Apple Health and Home Screen widgets.</p>
+                  <a className="btn btn-glass btn-sm pcard-link" href={nutri.path}>Explore product <ArrowRight size={16} /></a>
+                </div>
+                <div className="pcard-media">
+                  <img src={nutri.images + "/hero.webp"} width={1280} height={720} loading="lazy" alt={nutri.name + " daily nutrition dashboard on iPhone"} />
                 </div>
               </SpotlightCard>
 
